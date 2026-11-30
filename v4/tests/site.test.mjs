@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {pages,photos,company} from "../content.mjs";
+import {render,href} from "../render.mjs";
+import {readFile,stat} from "node:fs/promises";
+import {resolve,dirname,join} from "node:path";
+import {fileURLToPath} from "node:url";
+const root=resolve(dirname(fileURLToPath(import.meta.url)),".."),dist=join(root,"dist");
+test("unique real pages; structured content",()=>{assert.equal(new Set(pages.map(p=>p.slug)).size,pages.length);assert.ok(pages.length>=10);for(const p of pages){assert.ok(p.title&&p.intro&&p.sections.length);assert.ok(!p.photo||photos[p.photo])}});
+test("one h1, page title, semantic landmarks, noindex preview, no fake claims",()=>{for(const p of pages){const h=render(p);assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/<title>.+<\/title>/);assert.match(h,/<main id="main">/);assert.match(h,/noindex,nofollow/);assert.doesNotMatch(h,/150 biens|98 %|12 % de rendement|Message Envoyé/i);for(const m of h.matchAll(/<img\b[^>]*>/g))assert.match(m[0],/\balt="/)}});
+test("generated navigation and static assets resolve",async()=>{for(const p of pages){const dir=join(dist,p.slug);const h=await readFile(join(dir,"index.html"),"utf8");for(const m of h.matchAll(/(?:href|src)="([^"]+)"/g)){const x=m[1];if(x.startsWith("#")||/^[a-z]+:/i.test(x))continue;const path=resolve(dir,x.endsWith("/")?x+"index.html":x);assert.ok(path.startsWith(dist+"/"));assert.ok((await stat(path)).isFile(),path)}}});
+test("photo credits and clear illustrative use",()=>{for(const p of Object.values(photos)){assert.ok(p.credit&&p.source&&p.alt&&p.caption);assert.match(p.source,/^https:\/\/www\.pexels\.com\/photo\//)}assert.equal(company.contentApproved,false)});
