@@ -220,7 +220,7 @@ figure {
 /* Accueil : ouverture */
 
 .hero {
-  padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px);
+  padding-block: clamp(40px, 6vw, 88px) clamp(24px, 3vw, 40px);
 }
 
 .hero-grid {
@@ -238,8 +238,8 @@ figure {
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 5.6vw, 4.5rem);
-  max-width: 13ch;
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  max-width: 16ch;
 }
 
 .hero .lead {
@@ -732,6 +732,12 @@ figure {
   border-top: 1px solid #2d3f6b;
 }
 
+.footer-inner {
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
 .site-footer a {
   color: var(--blanc);
 }
@@ -741,6 +747,10 @@ figure {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 32px 64px;
   padding-block: 56px 40px;
+}
+
+.footer-base p {
+  margin: 0;
 }
 
 .footer-grid p + p {
@@ -816,6 +826,10 @@ figure {
       "texte"
       "photo"
       "entrees";
+  }
+
+  .hero h1 {
+    max-width: none;
   }
 
   .hero-photo {
