@@ -2,12 +2,15 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="One Roof, accueil"><img src="/assets/img/logo.png" width="203" height="80" alt="One Roof"></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-open">Menu</span><span class="menu-close">Fermer</span></button>
     <nav id="menu" class="site-nav" aria-label="Navigation principale">
-      {%- for item in site.nav %}
-      <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
-      {%- endfor %}
-      <a class="nav-contact" href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
+      <ul>
+        {%- for item in site.nav %}
+        <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+        <li><a class="nav-contact" href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+      <p class="nav-mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </nav>
   </div>
 </header>

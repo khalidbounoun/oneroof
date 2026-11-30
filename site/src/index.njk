@@ -18,76 +18,103 @@ jsonld:
     addressCountry: MA
   areaServed: Casablanca
 ---
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1>Investissement et asset management résidentiel à Casablanca</h1>
-      <p class="lead">One Roof est une foncière familiale. Elle acquiert des actifs résidentiels, neufs ou à repositionner, et en pilote l'exploitation pour son propre compte, sur le long terme.</p>
-    </div>
-    <figure class="hero-photo">{% photo "city", "Tours du quartier financier de Casablanca", "(max-width: 900px) 100vw, 40vw", true %}</figure>
-    <div class="entries">
-      <div class="entry">
-        <h2>Établissements financiers</h2>
-        <p>Chaque opération est présentée avec son coût global, son plan de financement et son état locatif prévisionnel.</p>
-        <a href="/contact/#financement">Étudier un financement</a>
-      </div>
-      <div class="entry">
-        <h2>Vendeurs et intermédiaires</h2>
-        <p>Vous cédez un logement, neuf ou ancien ? Chaque proposition est étudiée sur pièces, avec une réponse rapide.</p>
-        <a href="/contact/#proposer">Proposer un bien</a>
-      </div>
-    </div>
+<section class="hero" aria-labelledby="titre">
+  <figure class="hero-media">{% photo "hero", "Façade Art déco au soleil couchant à Casablanca", "100vw", "high", "large" %}</figure>
+  <div class="wrap hero-inner">
+    <h1 id="titre" class="hero-title"><span class="line"><span>Investissement et</span></span> <span class="line"><span>asset management</span></span> <span class="line"><span>résidentiel à Casablanca</span></span></h1>
+    <ul class="hero-links">
+      <li><span class="label">Établissements financiers</span><a href="/contact/#financement">Étudier un financement</a></li>
+      <li><span class="label">Vendeurs et intermédiaires</span><a href="/contact/#proposer">Proposer un bien</a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="strategies">
+<section class="intro" aria-label="La société">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
+      <p class="statement">One Roof est une foncière familiale. Elle acquiert à Casablanca des actifs résidentiels, neufs ou à repositionner, et en pilote l'exploitation pour son propre compte, sur le long terme.</p>
+      <a class="link" href="/societe/">Découvrir la société</a>
+    </div>
+    <figure class="intro-media arch" data-reveal>{% photo "arche", "Intérieur blanc ouvert par une arcade", "(max-width: 900px) 70vw, 28vw" %}</figure>
+  </div>
+</section>
+
+<section class="strategies" aria-labelledby="strategies">
   <div class="wrap">
-    <div class="section-head">
+    <div class="sec-head">
       <h2 id="strategies">Deux stratégies d'acquisition, un même suivi</h2>
-      <p>Le profil de l'actif détermine le parcours. La décision repose toujours sur le coût global de l'opération : prix, frais d'acquisition, travaux éventuels et charges d'exploitation.</p>
+      <p>Le profil de l'actif détermine le parcours. La décision repose toujours sur le coût global de l'opération&nbsp;: prix, frais d'acquisition, travaux éventuels et charges d'exploitation.</p>
     </div>
     <div class="tracks">
-      <div class="track">
-        <p class="track-name"><strong>Actif neuf</strong><span>Stratégie core</span></p>
-        <ol class="steps">
-          <li class="step">Sélection et due diligence</li>
-          <li class="step">Acquisition</li>
-          <li class="step step-skip"><span>sans travaux</span></li>
-          <li class="step">Mise en exploitation</li>
-        </ol>
-      </div>
-      <div class="track">
-        <p class="track-name"><strong>Actif ancien</strong><span>Stratégie value-add</span></p>
-        <ol class="steps">
-          <li class="step">Sélection et due diligence</li>
-          <li class="step">Acquisition</li>
-          <li class="step step-key">Programme de valorisation</li>
-          <li class="step">Mise en exploitation</li>
-        </ol>
-      </div>
+      <article class="track">
+        <figure class="track-media" data-reveal>{% photo "neuf", "Immeuble résidentiel contemporain entouré de palmiers", "(max-width: 900px) 100vw, 44vw" %}</figure>
+        <div class="track-text">
+          <h3>Actif neuf</h3>
+          <p class="label">Stratégie core</p>
+          <p>Un actif récent, aux normes actuelles. Il entre en exploitation dès son acquisition, sans programme de travaux.</p>
+          <ol class="track-steps">
+            <li>Sélection et due diligence</li>
+            <li>Acquisition</li>
+            <li>Mise en exploitation</li>
+          </ol>
+        </div>
+      </article>
+      <article class="track">
+        <figure class="track-media" data-reveal>{% photo "ancien", "Immeuble ancien à balcons sous un ciel dégagé", "(max-width: 900px) 100vw, 44vw" %}</figure>
+        <div class="track-text">
+          <h3>Actif ancien</h3>
+          <p class="label">Stratégie value-add</p>
+          <p>Un immeuble dont l'emplacement et la construction justifient un repositionnement. Un programme de valorisation précède la mise en exploitation.</p>
+          <ol class="track-steps">
+            <li>Sélection et due diligence</li>
+            <li>Acquisition</li>
+            <li class="is-key">Programme de valorisation</li>
+            <li>Mise en exploitation</li>
+          </ol>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section band" aria-labelledby="asset-management">
+<section class="am" aria-labelledby="asset-management">
   <div class="wrap am-grid">
-    <div>
+    <figure class="am-media" data-reveal>{% photo "escalier", "Hall d'entrée et escalier en pierre claire", "(max-width: 900px) 100vw, 42vw" %}</figure>
+    <div class="am-text">
       <h2 id="asset-management">L'asset management, une fois l'actif en exploitation</h2>
-      <p class="am-intro">Chaque actif fait l'objet d'un suivi régulier par la société. Les décisions de travaux et d'arbitrage s'appuient sur ces indicateurs.</p>
-      <p><a class="link-strong" href="/approche/">Notre méthode en détail</a></p>
+      <p>Chaque actif fait l'objet d'un suivi régulier par la société. Les décisions de travaux et d'arbitrage s'appuient sur quatre indicateurs.</p>
+      <dl class="am-facts">
+        <div><dt>Taux d'occupation</dt><dd>Continuité de l'occupation et délais entre deux occupants.</dd></div>
+        <div><dt>Encaissements</dt><dd>Suivi des loyers et des charges récupérables.</dd></div>
+        <div><dt>Maintenance préventive</dt><dd>Interventions planifiées sur les équipements et les parties communes.</dd></div>
+        <div><dt>Plan de travaux</dt><dd>Anticipation des dépenses de conservation et de mise à niveau.</dd></div>
+      </dl>
+      <a class="link" href="/approche/">Notre méthode en détail</a>
     </div>
-    <dl class="facts-list">
-      <div><dt>Taux d'occupation</dt><dd>Continuité de l'occupation et délais entre deux occupants.</dd></div>
-      <div><dt>Encaissements</dt><dd>Suivi des loyers et des charges récupérables.</dd></div>
-      <div><dt>Maintenance préventive</dt><dd>Interventions planifiées sur les équipements et les parties communes.</dd></div>
-      <div><dt>Plan de travaux</dt><dd>Anticipation des dépenses de conservation et de mise à niveau.</dd></div>
-    </dl>
+  </div>
+</section>
+
+<section class="audiences" aria-labelledby="partenaires">
+  <div class="wrap">
+    <h2 id="partenaires">Travailler avec One Roof</h2>
+    <div class="audience-grid">
+      <div class="audience">
+        <h3>Établissements financiers</h3>
+        <p>Chaque opération est présentée avec son coût global, son plan de financement et son état locatif prévisionnel.</p>
+        <a class="link" href="/contact/#financement">Étudier un financement</a>
+      </div>
+      <div class="audience">
+        <h3>Vendeurs et intermédiaires</h3>
+        <p>Vous cédez un bien résidentiel, neuf ou ancien&nbsp;? Chaque proposition est étudiée sur pièces, avec une réponse rapide.</p>
+        <a class="link" href="/contact/#proposer">Proposer un bien</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="contact-band" aria-labelledby="ecrire">
   <div class="wrap">
-    <h2 id="ecrire">Un bien à proposer, un financement à étudier ?</h2>
+    <h2 id="ecrire">Un bien à proposer, un financement à étudier&nbsp;?</h2>
     <a class="mail-big" href="mailto:{{ site.email }}">{{ site.email }}</a>
     <p>Indiquez l'objet de votre demande, nous revenons vers vous rapidement.</p>
   </div>

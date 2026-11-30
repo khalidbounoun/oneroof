@@ -1,10 +1,57 @@
-/* Sans JavaScript : le menu reste affiché sur mobile et le bouton disparaît. */
-@media (max-width: 860px) {
-  .menu-toggle {
+/* Sans JavaScript : en-tête plein et navigation toujours visible. */
+.site-header,
+.home .site-header:not(.is-solid) {
+  position: relative;
+  height: auto;
+  min-height: var(--entete);
+  color: var(--marine);
+  background: var(--chaux);
+  border-color: rgba(19, 35, 75, 0.1);
+}
+
+.home .site-header:not(.is-solid) .brand img {
+  filter: none;
+}
+
+.page-head,
+.page-404 {
+  padding-top: clamp(40px, 6vw, 96px);
+}
+
+@media (max-width: 900px) {
+  .header-row {
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+
+  .menu-toggle,
+  .nav-mail {
     display: none;
   }
 
   .site-nav {
-    display: flex;
+    position: static;
+    width: 100%;
+    padding: 0;
+    color: inherit;
+    background: none;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+
+  .site-nav a,
+  .site-nav .nav-contact {
+    font-family: var(--sans);
+    font-stretch: 125%;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 }

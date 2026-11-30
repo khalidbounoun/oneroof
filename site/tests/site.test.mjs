@@ -104,18 +104,30 @@ test("liens et ressources internes résolus", () => {
   }
 });
 
-test("poids des images : 200 Ko maximum pour les formats servis aux navigateurs actuels", () => {
+test("poids des images et des polices", () => {
   const dir = path.join(DIST, "assets/img");
   const sizes = [];
+  // AVIF est servi aux navigateurs actuels, y compris pour les photos plein écran en 1920 px ;
+  // WebP et JPEG ne servent que de repli.
+  const limits = { avif: 250, webp: 400, jpeg: 350, png: 200, svg: 200 };
   for (const name of readdirSync(dir)) {
     const size = statSync(path.join(dir, name)).size;
+    const limit = limits[name.split(".").pop()] ?? 200;
     sizes.push(`${name} ${Math.round(size / 1024)} Ko`);
-    // AVIF est servi aux navigateurs actuels ; WebP et JPEG ne servent que de repli.
-    const limit = name.endsWith(".avif") || name.endsWith(".png") || name.endsWith(".svg") ? 200 : 350;
     assert.ok(size <= limit * 1024, `${name} pèse ${Math.round(size / 1024)} Ko (limite ${limit} Ko)`);
   }
   console.log(sizes.join("\n"));
   assert.ok(statSync(path.join(DIST, "assets/og.jpg")).size <= 200 * 1024, "og.jpg trop lourde");
+  for (const font of readdirSync(path.join(DIST, "assets/fonts")).filter((name) => name.endsWith(".woff2"))) {
+    const size = statSync(path.join(DIST, "assets/fonts", font)).size;
+    assert.ok(size <= 64 * 1024, `${font} pèse ${Math.round(size / 1024)} Ko (limite 64 Ko)`);
+  }
+});
+
+test("la photographie d'ouverture de l'accueil est chargée en priorité", () => {
+  const h = html("");
+  assert.equal((h.match(/fetchpriority="high"/g) || []).length, 1, "une seule image prioritaire");
+  assert.equal((h.match(/loading="eager"/g) || []).length, 1, "seule la photo d'ouverture est chargée d'emblée");
 });
 
 test("données structurées valides sur l'accueil", () => {

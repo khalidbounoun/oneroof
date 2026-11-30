@@ -8,22 +8,22 @@ lead: "Une adresse unique pour toutes les demandes. Précisez l'objet de votre m
 ---
 <section class="contact-main">
   <div class="wrap">
-    <a class="mail-big mail-big-dark" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a class="mail-big" href="mailto:{{ site.email }}">{{ site.email }}</a>
     <div class="contact-options">
       <div class="contact-option" id="proposer">
         <h2>Vous proposez un bien</h2>
         <p>Indiquez l'adresse ou le quartier, la typologie et la surface, l'état (neuf ou ancien), la situation locative et le prix demandé. Joignez si possible la référence du titre foncier.</p>
-        <a href="{{ site.mailto('Proposition de bien') }}">Envoyer une proposition</a>
+        <a class="link" href="{{ site.mailto('Proposition de bien') }}">Envoyer une proposition</a>
       </div>
       <div class="contact-option" id="financement">
         <h2>Établissement financier</h2>
         <p>Pour une demande de dossier ou un rendez-vous, précisez l'opération concernée et vos coordonnées.</p>
-        <a href="{{ site.mailto('Financement') }}">Écrire au sujet d'un financement</a>
+        <a class="link" href="{{ site.mailto('Financement') }}">Écrire au sujet d'un financement</a>
       </div>
       <div class="contact-option" id="partenaires">
         <h2>Entreprises et prestataires</h2>
         <p>Présentez votre activité, votre zone d'intervention et des références récentes.</p>
-        <a href="{{ site.mailto('Présentation d\'activité') }}">Présenter votre activité</a>
+        <a class="link" href="{{ site.mailto('Présentation d\'activité') }}">Présenter votre activité</a>
       </div>
     </div>
     <p class="contact-place">One Roof, Casablanca, Maroc.</p>
