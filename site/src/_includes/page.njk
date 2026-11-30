@@ -1,14 +1,16 @@
 ---
 layout: base.njk
 ---
-<section class="page-head">
-  <div class="wrap page-head-inner">
-    <p class="crumb"><a href="/">Accueil</a> <span aria-hidden="true">/</span> {{ title }}</p>
-    <h1>{{ h1 }}</h1>
-    <p class="lead">{{ lead }}</p>
+<section class="page-head{% if photo %} has-photo{% endif %}">
+  <div class="wrap page-head-grid">
+    <div class="page-head-text">
+      <p class="crumb"><a href="/">Accueil</a> <span aria-hidden="true">/</span> {{ title }}</p>
+      <h1>{{ h1 }}</h1>
+      <p class="lead">{{ lead }}</p>
+    </div>
+    {%- if photo %}
+    <figure class="page-media parallax">{% photo photo, photoAlt, "(max-width: 900px) 100vw, 34vw", "eager" %}</figure>
+    {%- endif %}
   </div>
-  {%- if photo %}
-  <figure class="page-media parallax">{% photo photo, photoAlt, "100vw", "eager", "large" %}</figure>
-  {%- endif %}
 </section>
 {{ content | safe }}

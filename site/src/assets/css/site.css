@@ -380,6 +380,7 @@ a {
 .sec-head,
 .am-grid,
 .prose-grid,
+.page-head-grid,
 .grid-404,
 .footer-grid,
 .method li {
@@ -650,11 +651,20 @@ a {
 /* Pages intérieures */
 
 .page-head {
-  padding-top: calc(var(--entete) + clamp(56px, 8vw, 128px));
+  padding: calc(var(--entete) + clamp(56px, 8vw, 128px)) 0 clamp(48px, 6vw, 88px);
 }
 
-.page-head-inner {
-  padding-bottom: clamp(56px, 7vw, 104px);
+.page-head-grid {
+  align-items: end;
+  row-gap: 48px;
+}
+
+.page-head-text {
+  grid-column: 1 / span 9;
+}
+
+.has-photo .page-head-text {
+  grid-column: 1 / span 7;
 }
 
 .crumb {
@@ -678,7 +688,8 @@ a {
 }
 
 .page-media {
-  height: clamp(320px, 64vh, 780px);
+  grid-column: 9 / span 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--pierre);
 }
@@ -693,8 +704,15 @@ a {
 
 .prose-grid {
   row-gap: 24px;
-  padding-top: clamp(32px, 4vw, 48px);
-  border-top: 1px solid var(--pierre-filet);
+}
+
+/* Filet de séparation à la largeur du contenu, sans déborder dans les marges. */
+.prose-grid::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: 1px;
+  margin-bottom: clamp(8px, 2vw, 24px);
+  background: var(--pierre-filet);
 }
 
 .prose-grid h2 {
@@ -725,7 +743,7 @@ a {
 
 .specs div {
   display: grid;
-  grid-template-columns: 11em minmax(0, 1fr);
+  grid-template-columns: 13em minmax(0, 1fr);
   gap: 16px;
   padding: 15px 0;
   border-bottom: 1px solid var(--pierre-filet);
@@ -1235,6 +1253,7 @@ a {
   .sec-head,
   .am-grid,
   .prose-grid,
+  .page-head-grid,
   .grid-404,
   .footer-grid,
   .method li {
@@ -1250,6 +1269,9 @@ a {
   .prose-grid h2,
   .prose-grid > div,
   .prose-grid > dl,
+  .page-head-text,
+  .has-photo .page-head-text,
+  .page-media,
   .grid-404 > div,
   .media-404,
   .footer-id,
@@ -1325,7 +1347,4 @@ a {
     gap: 4px;
   }
 
-  .page-media {
-    height: 56vh;
-  }
 }
