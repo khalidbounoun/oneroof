@@ -110,13 +110,15 @@ test("poids des images et des polices", () => {
   // AVIF est servi aux navigateurs actuels, y compris pour les photos plein écran en 1920 px ;
   // WebP et JPEG ne servent que de repli.
   const limits = { avif: 250, webp: 400, jpeg: 350, png: 200, svg: 200 };
-  for (const name of readdirSync(dir)) {
+  const over = [];
+  for (const name of readdirSync(dir).sort()) {
     const size = statSync(path.join(dir, name)).size;
     const limit = limits[name.split(".").pop()] ?? 200;
     sizes.push(`${name} ${Math.round(size / 1024)} Ko`);
-    assert.ok(size <= limit * 1024, `${name} pèse ${Math.round(size / 1024)} Ko (limite ${limit} Ko)`);
+    if (size > limit * 1024) over.push(`${name} pèse ${Math.round(size / 1024)} Ko (limite ${limit} Ko)`);
   }
   console.log(sizes.join("\n"));
+  assert.deepEqual(over, [], over.join("\n"));
   assert.ok(statSync(path.join(DIST, "assets/og.jpg")).size <= 200 * 1024, "og.jpg trop lourde");
   for (const font of readdirSync(path.join(DIST, "assets/fonts")).filter((name) => name.endsWith(".woff2"))) {
     const size = statSync(path.join(DIST, "assets/fonts", font)).size;
