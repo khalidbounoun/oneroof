@@ -326,7 +326,7 @@ export const pages = [
     "sections": [
       [
         "Éditeur du site",
-        "One Roof, société immobilière familiale au Maroc. Les données d'identification juridique et coordonnées officielles doivent être confirmées avant la publication."
+        "One Roof, société immobilière familiale au Maroc."
       ],
       [
         "Crédits et droits",

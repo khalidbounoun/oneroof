@@ -1,22 +1,62 @@
+# Production deployment of oneroof.ma (Hebergahiz cPanel).
+# Builds the V4 site (v4/) and publishes ONLY v4/dist/ to public_html.
+# Repository files (README, gestion-chantier, sources) are never published.
 name: Deploy oneroof.ma
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://oneroof.ma
+    defaults:
+      run:
+        working-directory: v4
     steps:
-      - uses: actions/checkout@v4
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+
+      - name: Download photos
+        run: npm run media
+
+      - name: Build production site
+        run: npm run build:production
+
+      - name: Test build (blocks deploy on failure)
+        run: npm test
+
+      - name: Safety check - only the built site is published
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          if find dist -name 'gestion-chantier*' -o -name '*.mjs' -o -name 'README*' | grep -q .; then
+            echo "Unexpected source files in dist/"; exit 1
+          fi
+
+      - name: Deploy to public_html (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@a51268f67f6605236975928ae28b0f7e9971d50a # v4.3.6
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          local-dir: ./v4/dist/
           server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            README.md
