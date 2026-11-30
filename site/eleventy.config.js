@@ -31,11 +31,11 @@ export default function (eleventyConfig) {
   // Photos : AVIF, WebP et JPEG en plusieurs largeurs, noms de fichiers à empreinte.
   eleventyConfig.addAsyncShortcode("photo", async (key, alt, sizes, eager = false) => {
     const metadata = await Image(`media/${key}.jpg`, {
-      widths: [480, 800, 1200, 1600],
+      widths: [480, 800, 1200],
       formats: ["avif", "webp", "jpeg"],
       outputDir: "_site/assets/img/",
       urlPath: "/assets/img/",
-      sharpAvifOptions: { quality: 50 },
+      sharpAvifOptions: { quality: 48 },
       sharpWebpOptions: { quality: 66 },
       sharpJpegOptions: { quality: 72, mozjpeg: true, progressive: true },
     });
