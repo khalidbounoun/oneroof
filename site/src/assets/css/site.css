@@ -728,7 +728,7 @@ figure {
   font-size: 0.9375rem;
 }
 
-.contact-band + .site-footer .footer-grid {
+main:has(> .contact-band:last-child) + .site-footer .footer-grid {
   border-top: 1px solid #2d3f6b;
 }
 
