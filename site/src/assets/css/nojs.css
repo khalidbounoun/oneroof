@@ -1,0 +1,10 @@
+/* Sans JavaScript : le menu reste affiché sur mobile et le bouton disparaît. */
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: flex;
+  }
+}

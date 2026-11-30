@@ -1,0 +1,24 @@
+{
+  "name": "oneroof-site",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site oneroof.ma, généré avec Eleventy",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "media": "node scripts/media.mjs",
+    "build": "eleventy",
+    "build:preview": "PREVIEW=1 eleventy --pathprefix=/apercu/",
+    "serve": "eleventy --serve",
+    "test": "node --test tests/*.test.mjs",
+    "test:preview": "PREVIEW=1 node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "http-server": "^14.1.1"
+  }
+}

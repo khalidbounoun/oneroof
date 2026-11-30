@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<section class="page-head">
+  <div class="wrap{% if photo %} page-head-grid{% endif %}">
+    <div>
+      <p class="crumb"><a href="/">Accueil</a> <span aria-hidden="true">/</span> {{ title }}</p>
+      <h1>{{ h1 }}</h1>
+      <p class="lead">{{ lead }}</p>
+    </div>
+    {%- if photo %}
+    <figure class="page-photo">{% photo photo, photoAlt, "(max-width: 900px) 100vw, 40vw", true %}</figure>
+    {%- endif %}
+  </div>
+</section>
+{{ content | safe }}

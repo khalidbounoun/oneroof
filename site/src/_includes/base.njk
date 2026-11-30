@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ metaTitle or (title + " | One Roof") }}</title>
+<meta name="description" content="{{ description }}">
+{%- if preview or noindex %}
+<meta name="robots" content="noindex, nofollow">
+{%- else %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Roof">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="{{ metaTitle or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13234b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | v }}">
+<noscript><link rel="stylesheet" href="{{ '/assets/css/nojs.css' | v }}"></noscript>
+<script src="{{ '/assets/js/site.js' | v }}" defer></script>
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | dump | safe }}</script>
+{%- endif %}
+</head>
+<body class="{{ bodyClass }}">
+{% include "header.njk" %}
+<main id="contenu">
+{{ content | safe }}
+</main>
+{% include "footer.njk" %}
+</body>
+</html>

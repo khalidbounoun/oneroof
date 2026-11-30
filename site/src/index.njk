@@ -1,0 +1,94 @@
+---
+layout: base.njk
+title: Accueil
+metaTitle: "One Roof | Investissement et asset management résidentiel à Casablanca"
+description: "Foncière familiale basée à Casablanca. One Roof acquiert des actifs résidentiels, neufs ou à repositionner, et en assure l'asset management pour son propre compte."
+bodyClass: home
+jsonld:
+  "@context": "https://schema.org"
+  "@type": Organization
+  name: One Roof
+  url: "https://oneroof.ma/"
+  logo: "https://oneroof.ma/assets/img/logo.png"
+  email: contact@oneroof.ma
+  description: "Foncière familiale basée à Casablanca : investissement et asset management d'actifs résidentiels."
+  address:
+    "@type": PostalAddress
+    addressLocality: Casablanca
+    addressCountry: MA
+  areaServed: Casablanca
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Investissement et asset management résidentiel à Casablanca</h1>
+      <p class="lead">One Roof est une foncière familiale. Elle acquiert des actifs résidentiels, neufs ou à repositionner, et en pilote l'exploitation pour son propre compte, sur le long terme.</p>
+    </div>
+    <figure class="hero-photo">{% photo "city", "Tours du quartier financier de Casablanca", "(max-width: 900px) 100vw, 40vw", true %}</figure>
+    <div class="entries">
+      <div class="entry">
+        <h2>Établissements financiers</h2>
+        <p>Chaque opération est présentée avec son coût global, son plan de financement et son état locatif prévisionnel.</p>
+        <a href="/contact/#financement">Étudier un financement</a>
+      </div>
+      <div class="entry">
+        <h2>Vendeurs et intermédiaires</h2>
+        <p>Vous cédez un logement, neuf ou ancien ? Chaque proposition est étudiée sur pièces, avec une réponse rapide.</p>
+        <a href="/contact/#proposer">Proposer un bien</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="strategies">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="strategies">Deux stratégies d'acquisition, un même suivi</h2>
+      <p>Le profil de l'actif détermine le parcours. La décision repose toujours sur le coût global de l'opération : prix, frais d'acquisition, travaux éventuels et charges d'exploitation.</p>
+    </div>
+    <div class="tracks">
+      <div class="track">
+        <p class="track-name"><strong>Actif neuf</strong><span>Stratégie core</span></p>
+        <ol class="steps">
+          <li class="step">Sélection et due diligence</li>
+          <li class="step">Acquisition</li>
+          <li class="step step-skip"><span>sans travaux</span></li>
+          <li class="step">Mise en exploitation</li>
+        </ol>
+      </div>
+      <div class="track">
+        <p class="track-name"><strong>Actif ancien</strong><span>Stratégie value-add</span></p>
+        <ol class="steps">
+          <li class="step">Sélection et due diligence</li>
+          <li class="step">Acquisition</li>
+          <li class="step step-key">Programme de valorisation</li>
+          <li class="step">Mise en exploitation</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="asset-management">
+  <div class="wrap am-grid">
+    <div>
+      <h2 id="asset-management">L'asset management, une fois l'actif en exploitation</h2>
+      <p class="am-intro">Chaque actif fait l'objet d'un suivi régulier par la société. Les décisions de travaux et d'arbitrage s'appuient sur ces indicateurs.</p>
+      <p><a class="link-strong" href="/approche/">Notre méthode en détail</a></p>
+    </div>
+    <dl class="facts-list">
+      <div><dt>Taux d'occupation</dt><dd>Continuité de l'occupation et délais entre deux occupants.</dd></div>
+      <div><dt>Encaissements</dt><dd>Suivi des loyers et des charges récupérables.</dd></div>
+      <div><dt>Maintenance préventive</dt><dd>Interventions planifiées sur les équipements et les parties communes.</dd></div>
+      <div><dt>Plan de travaux</dt><dd>Anticipation des dépenses de conservation et de mise à niveau.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact-band" aria-labelledby="ecrire">
+  <div class="wrap">
+    <h2 id="ecrire">Un bien à proposer, un financement à étudier ?</h2>
+    <a class="mail-big" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <p>Indiquez l'objet de votre demande, nous revenons vers vous rapidement.</p>
+  </div>
+</section>

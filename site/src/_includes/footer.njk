@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">One Roof</p>
+      <p>Foncière familiale basée à Casablanca, Maroc.</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="Pied de page">
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        {%- for item in site.nav %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {%- endfor %}
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {{ site.year }} One Roof</p>
+    <p>Investissement et asset management résidentiel</p>
+  </div>
+</footer>
