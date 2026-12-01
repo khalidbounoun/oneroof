@@ -29,13 +29,18 @@ if (toggle && nav) {
 }
 
 // Accueil : l'en-tête reste posé sur la photographie, puis devient plein une fois la photo passée.
+// Le panoramique de la photo s'arrête quand elle n'est plus à l'écran.
 const header = document.querySelector(".site-header");
 const hero = document.querySelector(".hero");
 
 if (header && hero && "IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => header.classList.toggle("is-solid", !entry.isIntersecting), {
-    rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,
-  }).observe(hero);
+  new IntersectionObserver(
+    ([entry]) => {
+      header.classList.toggle("is-solid", !entry.isIntersecting);
+      hero.classList.toggle("is-paused", !entry.isIntersecting);
+    },
+    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+  ).observe(hero);
 }
 
 // Les photos situées plus bas dans la page se découvrent à leur arrivée à l'écran.

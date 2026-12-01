@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 // Clé, identifiant Pexels, format de l'image source (largeur / hauteur) pour le mode hors ligne.
 export const photos = {
-  hero: { id: 34357219, ratio: 3 / 2, tone: "#b98a5a" },
+  hero: { id: 10660197, ratio: 16 / 9, tone: "#c3cdb9" },
   arche: { id: 6615808, ratio: 2 / 3, tone: "#e6e2da" },
   neuf: { id: 31977613, ratio: 3 / 4, tone: "#d9c7b8" },
   ancien: { id: 32057448, ratio: 4 / 5, tone: "#3f7f86" },

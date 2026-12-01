@@ -1,6 +1,6 @@
 /* One Roof : façades de Casablanca, lumière atlantique.
    Caractères : Noto Serif Display (titres, chiffres, énoncés) et Archivo (texte, mentions).
-   Couleurs : chaux, pierre, marine de la marque, laiton en accent. */
+   Couleurs : crème, sable, marine de la marque, laiton en accent. */
 
 @font-face {
   font-family: "Noto Serif Display";
@@ -21,16 +21,17 @@
 }
 
 :root {
-  --chaux: #ecebe5;
-  --pierre: #dcd5c8;
-  --pierre-filet: #c6bcaa;
+  --creme: #eee5d5;
+  --sable: #e2d5bf;
+  --sable-filet: #cbbb9f;
+  --clair: #f4eee3;
   --marine: #13234b;
   --nuit: #0b1530;
   --laiton: #b48c58;
   --laiton-texte: #7a5628;
   --ardoise: #4a5366;
-  --chaux-douce: rgba(236, 235, 229, 0.74);
-  --filet-sombre: rgba(236, 235, 229, 0.16);
+  --clair-doux: rgba(244, 238, 227, 0.74);
+  --filet-sombre: rgba(244, 238, 227, 0.16);
 
   --serif: "Noto Serif Display", "Didot", "Bodoni 72", Georgia, serif;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -57,7 +58,7 @@
 }
 
 html {
-  background: var(--chaux);
+  background: var(--creme);
   color: var(--marine);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--entete) + 20px);
@@ -137,7 +138,7 @@ a {
   z-index: 100;
   padding: 10px 16px;
   background: var(--marine);
-  color: var(--chaux);
+  color: var(--clair);
 }
 
 .skip:focus {
@@ -198,7 +199,7 @@ a {
   z-index: 50;
   height: var(--entete);
   color: var(--marine);
-  background: var(--chaux);
+  background: var(--creme);
   border-bottom: 1px solid rgba(19, 35, 75, 0.1);
   transition: background-color 0.45s var(--courbe), color 0.45s var(--courbe), border-color 0.45s;
 }
@@ -249,7 +250,7 @@ a {
 .site-nav .nav-contact:hover,
 .site-nav .nav-contact[aria-current="page"] {
   background-color: var(--marine);
-  color: var(--chaux);
+  color: var(--clair);
 }
 
 .nav-mail,
@@ -259,7 +260,7 @@ a {
 
 /* Accueil : en-tête posé sur la photographie, puis plein au défilement. */
 .home .site-header:not(.is-solid) {
-  color: var(--chaux);
+  color: var(--clair);
   background: transparent;
   border-color: transparent;
 }
@@ -269,7 +270,7 @@ a {
 }
 
 .home .site-header:not(.is-solid) .nav-contact:hover {
-  background-color: var(--chaux);
+  background-color: var(--clair);
   color: var(--marine);
 }
 
@@ -282,7 +283,7 @@ a {
   min-height: 620px;
   max-height: 1100px;
   overflow: hidden;
-  color: var(--chaux);
+  color: var(--clair);
   background: var(--nuit);
 }
 
@@ -297,7 +298,17 @@ a {
 
 .hero-media img {
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 50% 50%;
+}
+
+/* Écran plus haut que large : la photo garde sa largeur réelle pour pouvoir être parcourue d'un bord à l'autre. */
+@media (max-aspect-ratio: 1/1) {
+  .hero-media img {
+    right: auto;
+    width: auto;
+    max-width: none;
+    transform: translateX(calc((100vw - 100%) / 2));
+  }
 }
 
 .hero::after {
@@ -306,8 +317,8 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 21, 48, 0.5) 0%, rgba(11, 21, 48, 0) 24%),
-    linear-gradient(0deg, rgba(11, 21, 48, 0.82) 0%, rgba(11, 21, 48, 0.38) 40%, rgba(11, 21, 48, 0) 66%);
+    linear-gradient(180deg, rgba(11, 21, 48, 0.55) 0%, rgba(11, 21, 48, 0) 28%),
+    linear-gradient(0deg, rgba(11, 21, 48, 0.85) 0%, rgba(11, 21, 48, 0.45) 40%, rgba(11, 21, 48, 0) 70%);
 }
 
 .hero-inner {
@@ -350,11 +361,11 @@ a {
   display: grid;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid rgba(236, 235, 229, 0.38);
+  border-top: 1px solid rgba(244, 238, 227, 0.38);
 }
 
 .hero-links .label {
-  color: var(--chaux-douce);
+  color: var(--clair-doux);
 }
 
 .hero-links a {
@@ -408,7 +419,7 @@ a {
 /* Arc outrepassé : la forme des portes de la ville ancienne et des immeubles néo-mauresques. */
 .arch {
   aspect-ratio: 5 / 7;
-  background: var(--pierre);
+  background: var(--sable);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M8 140V77A50 50 0 1 1 92 77V140Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M8 140V77A50 50 0 1 1 92 77V140Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
@@ -462,7 +473,7 @@ a {
 .track-media {
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--pierre);
+  background: var(--sable);
 }
 
 .track-text {
@@ -487,7 +498,7 @@ a {
 .track-steps {
   counter-reset: etape;
   margin-top: 28px;
-  border-top: 1px solid var(--pierre-filet);
+  border-top: 1px solid var(--sable-filet);
 }
 
 .track-steps li {
@@ -495,7 +506,7 @@ a {
   display: grid;
   grid-template-columns: 3em 1fr;
   padding: 13px 0;
-  border-bottom: 1px solid var(--pierre-filet);
+  border-bottom: 1px solid var(--sable-filet);
   font-size: 0.98rem;
 }
 
@@ -514,7 +525,7 @@ a {
 
 .am {
   padding-block: var(--espace);
-  color: var(--chaux);
+  color: var(--clair);
   background: var(--marine);
 }
 
@@ -540,7 +551,7 @@ a {
 
 .am-text > p {
   max-width: 34em;
-  color: var(--chaux-douce);
+  color: var(--clair-doux);
 }
 
 .am-facts {
@@ -565,7 +576,7 @@ a {
 }
 
 .am-facts dd {
-  color: var(--chaux-douce);
+  color: var(--clair-doux);
   font-size: 0.95rem;
 }
 
@@ -587,7 +598,7 @@ a {
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--pierre-filet);
+  border-top: 1px solid var(--sable-filet);
 }
 
 .audience {
@@ -596,7 +607,7 @@ a {
 
 .audience + .audience {
   padding-left: clamp(24px, 4vw, 64px);
-  border-left: 1px solid var(--pierre-filet);
+  border-left: 1px solid var(--sable-filet);
 }
 
 .audience h3 {
@@ -615,7 +626,7 @@ a {
 
 .contact-band {
   padding-block: clamp(80px, 10vw, 150px);
-  background: var(--pierre);
+  background: var(--sable);
 }
 
 .contact-band h2 {
@@ -691,7 +702,7 @@ a {
   grid-column: 9 / span 4;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--pierre);
+  background: var(--sable);
 }
 
 .prose {
@@ -712,7 +723,7 @@ a {
   grid-column: 1 / -1;
   height: 1px;
   margin-bottom: clamp(8px, 2vw, 24px);
-  background: var(--pierre-filet);
+  background: var(--sable-filet);
 }
 
 .prose-grid h2 {
@@ -746,7 +757,7 @@ a {
   grid-template-columns: 13em minmax(0, 1fr);
   gap: 16px;
   padding: 15px 0;
-  border-bottom: 1px solid var(--pierre-filet);
+  border-bottom: 1px solid var(--sable-filet);
 }
 
 .specs div:first-child {
@@ -767,7 +778,7 @@ a {
 
 .credits li {
   padding: 7px 0;
-  border-bottom: 1px solid var(--pierre-filet);
+  border-bottom: 1px solid var(--sable-filet);
 }
 
 .credits a {
@@ -788,11 +799,11 @@ a {
   align-items: start;
   row-gap: 12px;
   padding: clamp(32px, 4vw, 56px) 0;
-  border-top: 1px solid var(--pierre-filet);
+  border-top: 1px solid var(--sable-filet);
 }
 
 .method li:last-child {
-  border-bottom: 1px solid var(--pierre-filet);
+  border-bottom: 1px solid var(--sable-filet);
 }
 
 .method-num {
@@ -826,7 +837,7 @@ a {
 
 .next {
   padding-block: clamp(64px, 8vw, 120px);
-  background: var(--pierre);
+  background: var(--sable);
 }
 
 .next-row {
@@ -859,7 +870,7 @@ a {
 .contact-options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--pierre-filet);
+  border-top: 1px solid var(--sable-filet);
 }
 
 .contact-option {
@@ -868,7 +879,7 @@ a {
 
 .contact-option + .contact-option {
   padding-left: clamp(16px, 3vw, 48px);
-  border-left: 1px solid var(--pierre-filet);
+  border-left: 1px solid var(--sable-filet);
 }
 
 .contact-option h2 {
@@ -924,7 +935,7 @@ a {
 
 .site-footer {
   padding-top: clamp(64px, 8vw, 112px);
-  color: var(--chaux);
+  color: var(--clair);
   background: var(--nuit);
 }
 
@@ -944,7 +955,7 @@ a {
 }
 
 .footer-id p {
-  color: var(--chaux-douce);
+  color: var(--clair-doux);
 }
 
 .footer-nav {
@@ -986,15 +997,25 @@ a {
   gap: 8px 24px;
   padding: 22px 0 28px;
   border-top: 1px solid var(--filet-sombre);
-  color: rgba(236, 235, 229, 0.62);
+  color: rgba(244, 238, 227, 0.62);
   font-size: 0.85rem;
 }
 
 /* Mouvement : une arrivée orchestrée sur l'accueil, des photos qui se découvrent au défilement. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-media img {
+  .hero-media {
     animation: poser 2.6s var(--courbe) both;
+  }
+
+  /* La photo d'accueil dérive lentement, comme un plan panoramique filmé. */
+  .hero-media img {
+    animation: panorama 36s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .hero.is-paused .hero-media img {
+    animation-play-state: paused;
   }
 
   .hero-title .line > span {
@@ -1039,6 +1060,24 @@ a {
     }
   }
 
+  @keyframes panorama {
+    from {
+      transform: scale(1.14) translate3d(-4%, 0.8%, 0);
+    }
+    to {
+      transform: scale(1.1) translate3d(4%, -0.8%, 0);
+    }
+  }
+
+  @keyframes panorama-hauteur {
+    from {
+      transform: translate3d(calc((100vw - 100%) * 0.12), 0, 0) scale(1.03);
+    }
+    to {
+      transform: translate3d(calc((100vw - 100%) * 0.88), 0, 0) scale(1.03);
+    }
+  }
+
   @keyframes monter {
     from {
       transform: translateY(108%);
@@ -1057,6 +1096,14 @@ a {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+/* Sur un écran en hauteur, le panoramique parcourt toute la largeur de la photo. */
+@media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+  .hero-media img {
+    animation-name: panorama-hauteur;
+    animation-duration: 44s;
   }
 }
 
@@ -1161,7 +1208,7 @@ a {
     flex-direction: column;
     justify-content: space-between;
     padding: calc(var(--entete) + 40px) var(--gouttiere) 40px;
-    color: var(--chaux);
+    color: var(--clair);
     background: var(--marine);
     visibility: hidden;
     opacity: 0;
@@ -1216,7 +1263,7 @@ a {
 
   .menu-is-open .site-header,
   .menu-is-open .home .site-header:not(.is-solid) {
-    color: var(--chaux);
+    color: var(--clair);
     background: transparent;
     border-color: transparent;
   }
@@ -1316,7 +1363,7 @@ a {
   .contact-option + .contact-option {
     padding-left: 0;
     border-left: 0;
-    border-top: 1px solid var(--pierre-filet);
+    border-top: 1px solid var(--sable-filet);
   }
 
   .method-num {
