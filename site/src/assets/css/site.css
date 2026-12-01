@@ -1012,7 +1012,7 @@ a {
 
   /* La photo d'accueil dérive lentement, comme un plan panoramique filmé. */
   .hero-media img {
-    animation: panorama 36s ease-in-out infinite alternate;
+    animation: panorama 36s ease-in-out 2.6s infinite alternate both;
     will-change: transform;
   }
 

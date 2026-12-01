@@ -51,6 +51,10 @@ jobs:
       - name: Lighthouse (performance, accessibility, best practices, SEO)
         run: npx --yes @lhci/cli@0.15.1 autorun
 
+      - name: Lighthouse summary
+        if: always()
+        run: node scripts/lighthouse-summary.cjs .lighthouseci || true
+
       - name: Deploy to public_html (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@a51268f67f6605236975928ae28b0f7e9971d50a # v4.3.6
         with:
