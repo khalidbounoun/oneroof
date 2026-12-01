@@ -11,9 +11,9 @@ export const photos = {
   neuf: { id: 31977613, ratio: 3 / 4, tone: "#d9c7b8" },
   ancien: { id: 32057448, ratio: 4 / 5, tone: "#3f7f86" },
   escalier: { id: 8243122, ratio: 3 / 5, tone: "#e9e6df" },
-  ocean: { id: 37787974, ratio: 3 / 4, tone: "#2b3d55" },
-  chantier: { id: 31435463, ratio: 3 / 4, tone: "#6f9fd0" },
-  alcove: { id: 19714718, ratio: 2 / 3, tone: "#b8a993" },
+  ondes: { id: 31666687, ratio: 2 / 3, tone: "#a89b8c" },
+  allee: { id: 32978250, ratio: 2 / 3, tone: "#5d5246" },
+  balcons: { id: 5435086, ratio: 2 / 3, tone: "#e4e4e0" },
   niche: { id: 38240995, ratio: 1, tone: "#d7d7d3" },
 };
 
