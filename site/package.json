@@ -16,7 +16,7 @@
     "test:preview": "PREVIEW=1 node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-img": "^7.1.1",
     "@fontsource-variable/archivo": "^5.3.0",
     "http-server": "^14.1.1"
